@@ -1,0 +1,27 @@
+# Shams Ul Haq
+
+> CRM and AI no-code automation expert based in Lahore, Pakistan, working with clients worldwide. Builds GoHighLevel CRMs, CloseBot and GoHighLevel Conversation AI assistants, and n8n, Make and Zapier automations that take a business from first lead to booked call.
+
+## Facts
+- Name: Shams Ul Haq
+- Role: CRM & AI No-Code Automation Expert
+- Experience: 5+ years building in GoHighLevel
+- Location: Lahore, Pakistan (remote, worldwide)
+- Tools: GoHighLevel, CloseBot, n8n, Make, Zapier, OpenAI, Twilio, Stripe, Google Workspace
+- Industries shown in the portfolio: healthcare, real estate, solar
+- Email: hello@automationhub.solutions
+
+## What he builds
+- Workflows: GoHighLevel workflows and pipelines for instant replies, reminders and follow-up
+- Funnels: lead capture and booking funnels connected to the CRM
+- Websites: responsive sites whose forms, chat and bookings feed the pipeline
+- Integrations: n8n, Make and Zapier automations, webhooks and API connections
+- Voice and chat AI: CloseBot and Conversation AI assistants that qualify leads and book appointments
+
+## Links
+- [Portfolio](https://shams.ghllabs.com/): services, client work, demo builds, reviews and FAQ
+- [Book a free 30-minute call](https://link.automationhub.solutions/widget/bookings/30-min-consultation-call-calendar)
+- [Demo n8n workflows on GitHub](https://github.com/adamshamsi/ghl-automation-portfolio/tree/main/demos): sample templates, not client projects
+- [GitHub](https://github.com/adamshamsi)
+- [LinkedIn](https://www.linkedin.com/in/shamsulhaq-gohighlevel/)
+- [Upwork](https://www.upwork.com/freelancers/mshaqbuzdar1122)
