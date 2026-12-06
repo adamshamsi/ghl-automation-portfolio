@@ -7,7 +7,7 @@
 - Role: CRM & AI No-Code Automation Expert
 - Experience: 5+ years building in GoHighLevel
 - Location: Lahore, Pakistan (remote, worldwide)
-- Tools: GoHighLevel, CloseBot, n8n, Make, Zapier, OpenAI, Twilio, Stripe, Google Workspace
+- Tools: GoHighLevel, CloseBot, Votel.ai, n8n, Make, Zapier, OpenAI, Twilio, Stripe, Google Workspace
 - Industries shown in the portfolio: healthcare, real estate, solar
 - Email: hello@automationhub.solutions
 
@@ -16,7 +16,7 @@
 - Funnels: lead capture and booking funnels connected to the CRM
 - Websites: responsive sites whose forms, chat and bookings feed the pipeline
 - Integrations: n8n, Make and Zapier automations, webhooks and API connections
-- Voice and chat AI: CloseBot and Conversation AI assistants that qualify leads and book appointments
+- Voice and chat AI: CloseBot chat assistants, Votel.ai voice agents and GoHighLevel Conversation AI that qualify leads and book appointments
 
 ## Links
 - [Portfolio](https://shams.ghllabs.com/): services, client work, demo builds, reviews and FAQ
