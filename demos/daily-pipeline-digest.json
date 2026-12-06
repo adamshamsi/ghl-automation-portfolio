@@ -1,0 +1,133 @@
+{
+  "name": "Daily pipeline digest: open opportunities summarised to Slack",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "id": "fb54fa78-765e-5e20-9dc4-68ffb926b376",
+      "name": "Every day at 8am",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://services.leadconnectorhq.com/opportunities/search?location_id=YOUR_LOCATION_ID&status=open&limit=100",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_GHL_PRIVATE_INTEGRATION_TOKEN"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b173e48b-06f7-5b5e-9a35-793dc22b006d",
+      "name": "Get open opportunities",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const list = $input.first().json.opportunities || [];\nconst total = list.reduce((s, o) => s + (o.monetaryValue || 0), 0);\nconst byStage = {};\nfor (const o of list) { const k = o.pipelineStageId || \"unknown\"; byStage[k] = (byStage[k] || 0) + 1; }\nconst lines = Object.entries(byStage).map(([k, n]) => \"- \" + k + \": \" + n);\nreturn [{ json: { text: \"Open opportunities: \" + list.length + \" (value \" + total + \")\\n\" + lines.join(\"\\n\") } }];"
+      },
+      "id": "a30e12ee-6a4b-5bae-9e22-055a5887306f",
+      "name": "Summarise by stage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_SLACK_WEBHOOK_URL",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: $json.text }) }}"
+      },
+      "id": "008d607f-9f99-584d-b835-d923d9330ad7",
+      "name": "Post to Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Every day at 8am": {
+      "main": [
+        [
+          {
+            "node": "Get open opportunities",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get open opportunities": {
+      "main": [
+        [
+          {
+            "node": "Summarise by stage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Summarise by stage": {
+      "main": [
+        [
+          {
+            "node": "Post to Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

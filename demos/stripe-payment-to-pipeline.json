@@ -1,0 +1,131 @@
+{
+  "name": "Stripe payment to GoHighLevel: mark paid and notify",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "stripe-paid",
+        "options": {}
+      },
+      "id": "cd59482b-8caf-5772-8257-388c7f561e3f",
+      "name": "Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const o = $input.first().json.body.data.object;\nreturn [{ json: { email: o.customer_details?.email || o.receipt_email || \"\", name: o.customer_details?.name || \"\", amount: (o.amount_total || o.amount || 0) / 100, currency: (o.currency || \"usd\").toUpperCase() } }];"
+      },
+      "id": "cc799728-fc68-50ff-8009-f9d65e6bdd18",
+      "name": "Read payment",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/contacts/upsert",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer YOUR_GHL_PRIVATE_INTEGRATION_TOKEN"
+            },
+            {
+              "name": "Version",
+              "value": "2021-07-28"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ locationId: \"YOUR_LOCATION_ID\", email: $json.email, name: $json.name, tags: [\"customer\", \"paid\"] }) }}"
+      },
+      "id": "fe98bb80-f6b1-5936-b498-8658222e36f4",
+      "name": "Upsert customer in GHL",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        720,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "YOUR_SLACK_WEBHOOK_URL",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {},
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ text: \"Payment received: \" + $(\"Read payment\").first().json.amount + \" \" + $(\"Read payment\").first().json.currency + \" from \" + $(\"Read payment\").first().json.email }) }}"
+      },
+      "id": "3321c6d8-4adb-5c15-94d6-9fd5bf18b20f",
+      "name": "Notify team in Slack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        960,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Read payment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read payment": {
+      "main": [
+        [
+          {
+            "node": "Upsert customer in GHL",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upsert customer in GHL": {
+      "main": [
+        [
+          {
+            "node": "Notify team in Slack",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}

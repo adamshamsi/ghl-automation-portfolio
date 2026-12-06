@@ -42,6 +42,10 @@ I'm a CRM automation specialist and workflow automation expert with **5+ years**
 
 Screenshots of each workflow, plus 10 client feedback screenshots, are in [`/assets`](assets/) and on the [live showcase](https://shams.ghllabs.com).
 
+## Demo builds
+
+Six sample n8n workflows for GoHighLevel are in [`/demos`](demos/): speed to lead, AI lead scoring, missed call text back, Stripe payment to pipeline, review request and a daily pipeline digest. They are templates, not client projects. Import one into n8n, replace the `YOUR_...` placeholders and test before going live.
+
 ## Tech stack
 
 ![GoHighLevel](https://img.shields.io/badge/GoHighLevel-0A7CFF?style=flat-square)
